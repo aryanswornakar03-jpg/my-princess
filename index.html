@@ -1,471 +1,54 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>For My Little Princess ♡</title>
-<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@400;500;600&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A little garden for my babyy 🌷</title>
 <style>
-:root {
-  --pink:#f3a8c2;
-  --rose:#d4779b;
-  --cream:#fff9f6;
-  --ink:#704b5b;
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{
-  margin:0;color:var(--ink);
-  font-family:Poppins,sans-serif;
-  background:linear-gradient(135deg,#fff5f8,#fffaf1,#fceaf2);
-  overflow-x:hidden;
-}
-button{font-family:inherit;cursor:pointer}
-section{padding:75px 20px;text-align:center}
-h1,h2{font-family:"Playfair Display",serif;font-weight:500}
-h2{font-size:clamp(30px,6vw,45px);margin:0 0 18px}
-p{line-height:1.9}
-.script{font-family:"Great Vibes",cursive;color:var(--rose)}
-.hero{
-  min-height:100vh;display:flex;flex-direction:column;
-  justify-content:center;align-items:center;padding:30px 18px;
-  position:relative;overflow:hidden;text-align:center;
-  background:radial-gradient(circle at top,#fff 0%,#ffeaf1 55%,#fbdde9 100%);
-}
-.eyebrow{letter-spacing:4px;font-size:11px;text-transform:uppercase;color:#b77b91}
-.hero h1{font-size:clamp(42px,9vw,76px);margin:15px 0 5px}
-.subtitle{max-width:470px;font-size:14px;color:#926d7b}
-.envelope-wrap{margin:35px 0 20px}
-.envelope{
-  width:230px;height:155px;background:#e99db8;
-  position:relative;border-radius:7px;cursor:pointer;
-  box-shadow:0 15px 35px #d98ba744;transition:.4s;
-}
-.envelope:before{
-  content:"";position:absolute;inset:0;
-  background:#f5bfd0;clip-path:polygon(0 0,50% 58%,100% 0);
-  transform-origin:top;transition:.6s;z-index:3;
-}
-.envelope:after{
-  content:"";position:absolute;inset:0;
-  background:#df86a7;clip-path:polygon(0 100%,50% 48%,100% 100%);
-  z-index:2;
-}
-.envelope.open:before{transform:rotateX(180deg);z-index:0}
-.seal{
-  position:absolute;z-index:4;left:50%;top:55%;
-  transform:translate(-50%,-50%);width:42px;height:42px;
-  background:#fff2f5;border-radius:50%;display:grid;place-items:center;
-  color:#d36d91;font-size:22px;
-}
-.envelope.open .seal{opacity:0}
-.open-btn,.primary{
-  border:0;border-radius:30px;padding:13px 25px;
-  background:linear-gradient(120deg,#e58eae,#cc6d95);
-  color:white;box-shadow:0 7px 20px #d77d9d55;
-  font-size:13px;transition:.25s;
-}
-.open-btn:hover,.primary:hover{transform:translateY(-3px)}
-.hint{font-size:12px;color:#a77c8c}
-.heart{position:absolute;opacity:.5;animation:float 7s infinite ease-in-out}
-@keyframes float{
-  0%,100%{transform:translateY(0) rotate(0)}
-  50%{transform:translateY(-25px) rotate(12deg)}
-}
-.paper{
-  max-width:760px;margin:auto;padding:35px 30px;
-  background:#fffdfb;border:1px solid #f5dce5;
-  border-radius:18px;box-shadow:0 12px 40px #b77c8b18;
-  text-align:left;
-}
-.paper p{font-size:14px}
-.signature{font-family:"Great Vibes",cursive;font-size:32px;color:var(--rose)}
-.section-label{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:#c08099}
-.cards{
-  max-width:900px;margin:35px auto 0;
-  display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px
-}
-.card{
-  padding:25px 20px;background:#fffdfb;border:1px solid #f5dce5;
-  border-radius:18px;box-shadow:0 8px 25px #b77c8b12;
-  transition:.3s;
-}
-.card:hover{transform:translateY(-5px)}
-.card .emoji{font-size:30px}
-.card h3{font-family:"Playfair Display",serif;font-weight:500}
-.card p{font-size:13px}
-.hug-button{font-size:55px;border:0;background:none;transition:.2s}
-.hug-button:hover{transform:scale(1.15)}
-#hugMessage{
-  min-height:55px;color:#c16f91;
-  font-family:"Playfair Display",serif;font-size:17px;
-  max-width:500px;margin:12px auto;
-}
-.promise{
-  background:linear-gradient(145deg,#f8dce7,#fff4f2);
-  border-radius:22px;padding:35px 25px;max-width:720px;margin:30px auto;
-}
-.promise p{font-family:"Playfair Display",serif;font-size:17px}
-.final-note{
-  max-width:700px;margin:auto;background:#fffdfb;border-radius:20px;
-  padding:35px 25px;box-shadow:0 10px 35px #b77c8b18;
-}
-.final-note .big{
-  font-family:"Great Vibes",cursive;
-  font-size:clamp(42px,9vw,65px);color:var(--rose)
-}
-.music{
-  position:fixed;bottom:14px;right:14px;z-index:10;
-  width:min(310px,calc(100vw - 28px));background:#fff;
-  border:1px solid #f1d6e0;border-radius:15px;padding:10px;
-  box-shadow:0 5px 25px #7c43521c;display:none;
-}
-.music-row{display:flex;align-items:center;gap:10px}
-.music-icon{font-size:23px}
-.music-title{font-size:12px;font-weight:600}
-.music small{font-size:10px;color:#a77c8c}
-.music iframe{width:100%;height:100px;border:0;border-radius:9px;margin-top:8px}
-.music-toggle{
-  margin-left:auto;border:0;background:#fce8ef;color:#a34e73;
-  border-radius:20px;padding:7px 11px;font-size:11px
-}
-#letterSection{display:none}
-#letterSection.visible{display:block}
-footer{padding:35px;text-align:center;font-size:12px;color:#a77c8c}
-footer .script{font-size:27px}
-.divider{color:#d98ba9;font-size:24px;margin:15px}
-@media(max-width:480px){
-  section{padding:60px 16px}
-  .paper{padding:25px 20px}
-  .music{bottom:8px;right:8px}
-}
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Dancing+Script:wght@500;700&display=swap');
+:root{--rose:#d95d83;--ink:#754653;--pink:#ffe7ef;--cream:#fffaf2;--petal:#ffcadb}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);font-family:'DM Sans',sans-serif;background:linear-gradient(135deg,#fff4f7,#f8e5ee 48%,#fff8ed);overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background-image:radial-gradient(#fff 1.5px,transparent 1.5px);background-size:30px 30px;opacity:.4}
+nav{position:sticky;top:12px;z-index:5;margin:14px auto;width:max-content;max-width:95%;background:#ffffffc9;backdrop-filter:blur(12px);border:1px solid #f7c7d7;border-radius:40px;padding:10px 18px;display:flex;gap:18px;flex-wrap:wrap;justify-content:center;box-shadow:0 6px 22px #d36b8b22}
+nav a{color:#a34f6c;text-decoration:none;font-size:.85rem;font-weight:700}nav a:hover{color:#e55b91}
+.hero{text-align:center;padding:60px 20px 25px;position:relative}.tiny{letter-spacing:3px;text-transform:uppercase;font-size:.75rem;color:#b66a81}
+h1{font:clamp(3.2rem,10vw,6.8rem) 'Dancing Script',cursive;color:#d44e82;margin:12px 0;text-shadow:0 4px 0 white}
+.hero p{font:italic 1.1rem 'Playfair Display';max-width:640px;margin:0 auto;color:#966477}
+.flower{font-size:2rem;display:inline-block;animation:spin 14s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+.wrap{width:min(940px,92%);margin:0 auto}.panel{background:#fffaf5e8;border:1px solid #f5c9d8;border-radius:30px;box-shadow:0 18px 55px #b35e7b1b;padding:clamp(22px,5vw,44px);position:relative;margin:26px auto}
+.panel:before{content:"✿  ❀  ✿";position:absolute;top:-17px;left:50%;transform:translateX(-50%);background:#ffe5ed;border:1px solid #f6b9ce;border-radius:30px;padding:5px 14px;color:#c55a7e}
+h2{font:1.7rem 'Playfair Display';color:#ba5578;text-align:center}p{line-height:1.85}.letter{font:1.06rem 'Playfair Display';line-height:2}.letter p{margin:1.1em 0}.signature{font:2.1rem 'Dancing Script';text-align:right;color:#d65a83}
+.btn{border:0;background:linear-gradient(135deg,#ee8eb0,#d85e87);color:white;padding:13px 22px;border-radius:30px;cursor:pointer;font-weight:700;box-shadow:0 7px 18px #cf668530;transition:.2s;margin:7px}.btn:hover{transform:translateY(-2px);filter:brightness(1.04)}.btn.secondary{background:#fff;border:1px solid #efb4ca;color:#bb5578}
+.center{text-align:center}.hidden{display:none}.reasons{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}.reason{background:#fff0f5;border:1px solid #f5cad9;border-radius:20px;padding:18px;text-align:center;transition:.2s}.reason:hover{transform:rotate(-1deg) translateY(-3px)}.reason span{font-size:1.8rem}.reason p{margin:8px 0 0}
+.promise li{margin:12px 0;list-style:none}.promise li:before{content:"🌷 ";}.bouquet{font-size:clamp(2.5rem,7vw,4rem);text-align:center;letter-spacing:5px;filter:drop-shadow(0 3px 3px #d78b9c40)}
+.hug{font-size:2rem}.foot{text-align:center;padding:35px;color:#a5677b}.petal{position:fixed;top:-40px;pointer-events:none;z-index:0;animation:fall linear forwards;font-size:18px;opacity:.75}@keyframes fall{to{transform:translateY(110vh) rotate(360deg);opacity:.1}}
+#hugmsg{font:1.5rem 'Dancing Script';color:#d4507e;min-height:36px}
+@media(max-width:600px){nav{gap:10px;padding:9px 12px}nav a{font-size:.75rem}.panel{border-radius:23px}.hero{padding-top:45px}}
 </style>
 </head>
 <body>
-
-<!-- OPENING -->
-<div class="hero" id="home">
-  <span class="heart" style="left:10%;top:15%;font-size:30px">♡</span>
-  <span class="heart" style="right:12%;top:25%;font-size:24px;animation-delay:2s">🌸</span>
-  <span class="heart" style="left:18%;bottom:15%;font-size:22px;animation-delay:1s">🦋</span>
-  <span class="heart" style="right:15%;bottom:12%;font-size:28px;animation-delay:3s">♡</span>
-
-  <div class="eyebrow">A little surprise made with love</div>
-  <h1 class="script">For My Little Princess</h1>
-  <p class="subtitle">
-    Some things are too special to fit inside an ordinary message.
-    So I made you a little world of love. ♡
-  </p>
-
-  <div class="envelope-wrap">
-    <div class="envelope" id="envelope" onclick="openLetter()">
-      <div class="seal">♥</div>
-    </div>
-  </div>
-
-  <button class="open-btn" onclick="openLetter()">Open your little surprise ♡</button>
-  <p class="hint">Made with all my love, just for you</p>
-</div>
-
-<!-- EVERYTHING INSIDE THE LETTER -->
-<div id="letterSection">
-
-  <!-- LOVE LETTER -->
-  <section>
-    <div class="section-label">A letter from my heart</div>
-    <h2>My Dearest Princess,</h2>
-    <div class="paper">
-      <p>My little princess, my cutie pie, my favourite person… ❤️</p>
-
-      <p>
-        I wish I could be beside you right now, holding your hands,
-        looking into your eyes, and telling you just how much you mean to me.
-        But until the day I can do that, I wanted to create this little place
-        where you can always come and feel how deeply you are loved.
-      </p>
-
-      <p>
-        You are so much more than just someone I love. You are someone
-        I want to share my ordinary days with. Someone I want to laugh with
-        over the smallest things, talk to about absolutely nothing,
-        and make beautiful memories with.
-      </p>
-
-      <p>
-        I know we won't have perfect days every day. We might misunderstand
-        each other, have silly arguments, or face difficult moments.
-        But I don't want our love to be something that exists only when
-        everything is easy. I want to keep choosing you, listening to you,
-        understanding you, and growing with you.
-      </p>
-
-      <p>
-        I never want you to question whether you are special to me.
-        You are. More than words could ever properly explain.
-        I feel incredibly lucky to have you in my life.
-      </p>
-
-      <p>
-        And my princess, I have a dream. One day, I want to stand beside you,
-        hold your hand, and call you my wife. I want to build a home with you,
-        celebrate our little victories, comfort each other through hard days,
-        and grow old with a million memories behind us.
-      </p>
-
-      <p>
-        Until that day comes, let me love you through every message,
-        every call, every little effort, and every tomorrow.
-      </p>
-
-      <p>
-        You're my favourite chapter, and I hope our story has a thousand
-        beautiful chapters left to write.
-      </p>
-
-      <p class="signature">Forever yours ♡</p>
-    </div>
-  </section>
-
-  <!-- WHY SHE IS SPECIAL -->
-  <section>
-    <div class="section-label">A few little reminders</div>
-    <h2>Why You're So Special</h2>
-    <div class="cards">
-      <div class="card">
-        <div class="emoji">🌷</div>
-        <h3>Your beautiful heart</h3>
-        <p>There is something so precious about the person you are,
-        and I adore that person more every day.</p>
-      </div>
-
-      <div class="card">
-        <div class="emoji">🦋</div>
-        <h3>Your little ways</h3>
-        <p>Your laughter, your expressions, your random stories,
-        and all the tiny things that make you YOU.</p>
-      </div>
-
-      <div class="card">
-        <div class="emoji">✨</div>
-        <h3>Your place in my life</h3>
-        <p>You make ordinary moments feel special just by being
-        part of them.</p>
-      </div>
-
-      <div class="card">
-        <div class="emoji">💗</div>
-        <h3>Simply you</h3>
-        <p>You don't have to be perfect to be loved.
-        You are already more than enough.</p>
-      </div>
-
-      <div class="card">
-        <div class="emoji">🌙</div>
-        <h3>Your sleepy moments</h3>
-        <p>Even the quiet little moments with you are memories
-        I wish I could keep forever.</p>
-      </div>
-
-      <div class="card">
-        <div class="emoji">💞</div>
-        <h3>Our little story</h3>
-        <p>Every conversation, every laugh, every day brings
-        another page to our story.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- VIRTUAL HUG -->
-  <section>
-    <div class="section-label">Whenever you need a little love</div>
-    <h2>A Hug From Me</h2>
-    <p>
-      Whenever you miss me, tap the little heart below.
-      Imagine me wrapping my arms around you. 🥺
-    </p>
-
-    <button class="hug-button" onclick="giveHug()">💗</button>
-    <div id="hugMessage">Tap for your warmest virtual hug.</div>
-
-    <div class="divider">♡ · ♡ · ♡</div>
-
-    <div class="cards">
-      <div class="card">
-        <div class="emoji">🌙</div>
-        <h3>On difficult days</h3>
-        <p>You don't have to pretend to be okay all the time.
-        I'm here to listen, even when you don't know what to say.</p>
-      </div>
-
-      <div class="card">
-        <div class="emoji">🧸</div>
-        <h3>When you feel low</h3>
-        <p>Take a breath, my love. You are precious, you are worthy,
-        and you deserve gentleness.</p>
-      </div>
-
-      <div class="card">
-        <div class="emoji">☀️</div>
-        <h3>When you feel happy</h3>
-        <p>I hope I get to celebrate all your little and big victories
-        with you.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- FOREVER PROMISE -->
-  <section>
-    <div class="section-label">A promise for tomorrow</div>
-    <h2>Our Forever Chapter</h2>
-
-    <div class="promise">
-      <div style="font-size:45px">💍</div>
-
-      <p>
-        I don't just dream about loving you today.
-        I dream about choosing you tomorrow, and all the tomorrows after that.
-      </p>
-
-      <p>
-        I dream about a day when distance is no longer between us,
-        when I can hold your hand whenever I want,
-        and when we can build our own little home.
-      </p>
-
-      <p>
-        I want the silly mornings, the sleepy nights, the celebrations,
-        the challenges, the adventures, and the peaceful ordinary days.
-      </p>
-
-      <p>
-        I cannot promise that life will always be perfect.
-        But I want to keep putting love, honesty, patience,
-        and effort into us.
-      </p>
-
-      <p>
-        And yes, my princess… I genuinely hope that one day
-        I get to marry you. ❤️
-      </p>
-
-      <div class="script" style="font-size:38px">One day, us. ♡</div>
-    </div>
-  </section>
-
-  <!-- FINAL SURPRISE -->
-  <section>
-    <div class="section-label">The last little surprise</div>
-    <h2>One Last Thing, My Love</h2>
-
-    <div class="final-note">
-      <div class="big">I Love You</div>
-
-      <p>
-        Not just when you're smiling. Not just when everything is going
-        perfectly. I love the real you — the happy you, the sleepy you,
-        the overthinking you, the silly you, and every little version of you.
-      </p>
-
-      <p>
-        Thank you for being part of my life.
-        Thank you for being my princess.
-        And thank you for giving me someone so beautiful
-        to dream about a future with.
-      </p>
-
-      <p>Whenever you open this page, I hope you remember one thing:</p>
-
-      <h2 class="script">You are loved. So, so loved. ❤️</h2>
-
-      <p>
-        Here's to our story, our dreams, and a thousand tomorrows together.
-      </p>
-
-      <div class="big">Yours, always ♡</div>
-      <div style="font-size:30px;margin-top:15px">💗 🌷 🦋 💍</div>
-    </div>
-  </section>
-
-</div>
-
-<!-- MUSIC PLAYER -->
-<div class="music" id="music">
-  <div class="music-row">
-    <div class="music-icon">🎵</div>
-    <div>
-      <div class="music-title">Perfect — Ed Sheeran</div>
-      <small>A little song for my princess ♡</small>
-    </div>
-    <button class="music-toggle" onclick="toggleMusic()" id="musicToggle">Pause</button>
-  </div>
-  <iframe id="youtube" title="Perfect by Ed Sheeran"
-    allow="autoplay; encrypted-media; picture-in-picture"
-    referrerpolicy="strict-origin-when-cross-origin"
-    allowfullscreen></iframe>
-</div>
-
-<footer>
-  Made with endless love, for my one and only princess ♡<br>
-  <span class="script">A thousand tomorrows, with you.</span>
-</footer>
-
+<nav><a href="#home">🏡 Home</a><a href="#letter">💌 Letter</a><a href="#flowers">🌷 Flowers</a><a href="#reasons">💕 Reasons</a><a href="#promise">✨ Promise</a></nav>
+<section class="hero" id="home"><div class="tiny">a little garden made with love</div><div class="flower">🌸</div>
+<h1>For My Babyy</h1><p>“If my love were a garden, you would be every flower blooming in it.”</p></section>
+<div class="wrap">
+<section class="panel letter" id="letter"><h2>💌 A letter, just for you</h2>
+<p>To my sweetest babyy, my little princess, my favourite flower 🌷</p>
+<p>If I could turn all the love I have for you into flowers, I think I would need an endless garden. Every little blossom would carry a piece of my heart, every petal would whisper your name, and every sunrise would remind me how lucky I am that you came into my life.</p>
+<p>You make ordinary days feel softer and brighter. Your smile is my sunshine, your laughter is the sweetest melody in my garden, and your presence feels like spring arriving after the longest winter. Even on days when you don't feel beautiful, please remember that you are precious beyond words to me.</p>
+<p>I don't love you only on your happiest days when you're smiling and everything feels easy. I love you on your tired days, your quiet days, your overthinking days, and those days when you need a little extra tenderness. I want to be someone who waters your heart with patience, kindness, reassurance and love—not someone who lets it wilt.</p>
+<p>And someday, I hope I get to bring you real flowers, hold your hand while we walk somewhere peaceful, and look at you knowing that the girl I wrote all these little letters for is right beside me. Until then, let this tiny digital garden remind you that you're loved—so, so much.</p>
+<p>Keep blooming, my love. You don't have to be perfect, and you don't have to bloom every day. I'll still adore you, even when you're just resting like a little seed beneath the soil. 🌱</p>
+<div class="signature">Forever your silly boy ♡</div>
+<div class="center"><button class="btn" onclick="showHug()">Open a virtual hug 🧸</button><div id="hugmsg"></div></div>
+</section>
+<section class="panel" id="flowers"><h2>🌼 A bouquet for you</h2><div class="bouquet">🌷 🌸 🌹 🪷 🌻 🌼</div><p class="center">Each flower has a little meaning, and every meaning reminds me of you.</p><div class="reasons">
+<div class="reason"><span>🌹</span><p><b>Rose</b><br>For the love I keep choosing.</p></div><div class="reason"><span>🌷</span><p><b>Tulip</b><br>For the gentle joy you bring.</p></div><div class="reason"><span>🌻</span><p><b>Sunflower</b><br>For the way you brighten my days.</p></div><div class="reason"><span>🌸</span><p><b>Cherry blossom</b><br>For the softness in your soul.</p></div><div class="reason"><span>🪷</span><p><b>Lotus</b><br>For your strength through every season.</p></div><div class="reason"><span>💐</span><p><b>All the flowers</b><br>Because no bouquet feels enough.</p></div></div></section>
+<section class="panel" id="reasons"><h2>🌷 Little reasons I adore you</h2><div class="reasons">
+<div class="reason"><span>🩷</span><p>Your beautiful heart.</p></div><div class="reason"><span>😊</span><p>Your smile that makes my day.</p></div><div class="reason"><span>🫶</span><p>The way you care, even in little ways.</p></div><div class="reason"><span>🌙</span><p>Your sleepy voice and sleepy self.</p></div><div class="reason"><span>🦋</span><p>Your uniqueness—you are simply you.</p></div><div class="reason"><span>✨</span><p>The magic you bring into my world.</p></div><div class="reason"><span>🐣</span><p>Your adorable, silly moments.</p></div><div class="reason"><span>💌</span><p>Because loving you feels like home.</p></div></div><div class="center"><button class="btn secondary" onclick="extraReason()">A little more love? 🌸</button><p id="extra" class="hidden"></p></div></section>
+<section class="panel promise" id="promise"><h2>🌱 My promises, like flowers</h2><ul><li>I'll keep trying to make you feel loved and appreciated.</li><li>I'll listen to you and make room for your feelings.</li><li>I'll be honest, gentle, and willing to grow with you.</li><li>I'll cheer for your dreams, even the ones you haven't told the world about.</li><li>I'll remember that love isn't just a pretty flower—it's also the care that helps it grow.</li><li>I'll keep choosing us, with actions as well as words.</li></ul><div class="center"><div class="hug">🧸💗🌷</div><h2>In every season, I choose you.</h2><p>Through spring blossoms, summer sunshine, autumn leaves and winter snow—may we keep finding ways to love, learn, laugh, and bloom together.</p><button class="btn" onclick="bloom()">Make the garden bloom 🌺</button><p id="bloommsg"></p></div></section>
+</div><div class="foot">Made with a whole lot of love, just for you. 🌷♡</div>
 <script>
-let opened = false;
-let playing = true;
-
-const songURL =
-"https://www.youtube-nocookie.com/embed/2Vv-BfVoq4g?autoplay=1&controls=1&rel=0&playsinline=1";
-
-function openLetter(){
-  if(opened) return;
-
-  opened = true;
-
-  document.getElementById("envelope").classList.add("open");
-  document.getElementById("letterSection").classList.add("visible");
-  document.getElementById("music").style.display = "block";
-
-  document.getElementById("youtube").src = songURL;
-
-  setTimeout(()=>{
-    document.getElementById("letterSection").scrollIntoView({
-      behavior:"smooth"
-    });
-  },500);
-}
-
-function toggleMusic(){
-  const frame = document.getElementById("youtube");
-
-  if(playing){
-    frame.src = "";
-    document.getElementById("musicToggle").textContent = "Play";
-    playing = false;
-  }else{
-    frame.src = songURL;
-    document.getElementById("musicToggle").textContent = "Pause";
-    playing = true;
-  }
-}
-
-const hugs = [
-  "Come here, my princess. The biggest hug is waiting for you. 🧸❤️",
-  "A tight hug, a forehead kiss, and a reminder that you are precious. 💗",
-  "If I were there, I would hold you close and never rush the moment. 🥺",
-  "Breathe, sweetheart. You don't have to carry everything alone. 🌷",
-  "Sending you a million kisses and the warmest hug ever. 😘",
-  "Close your eyes for a second. Imagine me holding you. I love you. ❤️"
-];
-
-let hugIndex = 0;
-
-function giveHug(){
-  document.getElementById("hugMessage").textContent =
-    hugs[hugIndex % hugs.length];
-
-  hugIndex++;
-}
-</script>
-</body>
-</html>
+function showHug(){document.getElementById('hugmsg').innerHTML='🧸 Come here, my babyy… sending the warmest, squishiest hug! ♡';}
+const extraTexts=["You are my favourite hello and my hardest goodbye. 🌷","If I could gift you one thing, it would be the ability to see yourself through my eyes. 💗","You deserve a love that feels like a peaceful garden, not a storm. 🌸","I hope your heart always remembers how deeply it is cherished. 🦋"];
+let n=0;function extraReason(){let e=document.getElementById('extra');e.classList.remove('hidden');e.textContent=extraTexts[n++%extraTexts.length];}
+function bloom(){document.getElementById('bloommsg').textContent='🌸🌷🌼 The whole garden is blooming just for you! I love you, babyy! 🌼🌷🌸';for(let i=0;i<30;i++){let p=document.createElement('div');p.className='petal';p.textContent=['🌸','🌷','💗','🍃','🌺'][Math.floor(Math.random()*5)];p.style.left=Math.random()*100+'vw';p.style.animationDuration=(4+Math.random()*5)+'s';p.style.fontSize=(14+Math.random()*20)+'px';document.body.appendChild(p);setTimeout(()=>p.remove(),9000);}}
+</script></body></html>
