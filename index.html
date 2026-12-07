@@ -3,141 +3,89 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#ffe8f0">
-<title>A Little Garden for My Beby</title>
+<meta name="theme-color" content="#fff0f5">
+<title>For My Babyyy ♡</title>
 <style>
-:root{--pink:#f6a9c4;--deep:#b94d78;--cream:#fff9f5;--lav:#e9dcff;--ink:#71465a}
+:root{--pink:#f6a9c4;--rose:#d96b91;--ink:#694b5b;--cream:#fff9f7;--lilac:#e9dcf7}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;color:var(--ink);font-family:Georgia,'Times New Roman',serif;background:linear-gradient(160deg,#fff6f8,#fff1e9 48%,#f7f0ff);overflow-x:hidden}
-.petal{position:fixed;top:-30px;z-index:0;pointer-events:none;animation:fall linear infinite;opacity:.7}
-@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
-.wrap{position:relative;z-index:1;max-width:760px;margin:auto;padding:24px 17px 70px}
-.hero{min-height:92vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
-.kicker{font:600 11px Arial,sans-serif;letter-spacing:4px;text-transform:uppercase;color:#c17b98}
-h1{font-size:clamp(42px,9vw,76px);line-height:1.02;margin:16px 0;color:#b84e79;font-weight:normal}
-h1 span{display:block;font-style:italic;color:#d77e9f}
-.subtitle{font-size:18px;line-height:1.7;max-width:480px;margin:10px auto 25px}
-.flower{font-size:clamp(52px,13vw,88px);filter:drop-shadow(0 8px 10px #e7a8bc55);animation:bob 3s ease-in-out infinite}
-@keyframes bob{50%{transform:translateY(-10px) rotate(4deg)}}
-button{border:0;border-radius:999px;background:linear-gradient(135deg,#e98eae,#d77e9f);color:white;padding:14px 24px;font-size:15px;cursor:pointer;box-shadow:0 8px 22px #d77e9f44;transition:.2s}
-button:hover{transform:translateY(-2px);box-shadow:0 12px 26px #d77e9f55}
-.hint{font:12px Arial,sans-serif;color:#b58a9a;margin-top:13px}
-.card{background:#ffffffb8;border:1px solid #fff;box-shadow:0 16px 45px #c77d9630;border-radius:28px;padding:clamp(23px,5vw,42px);margin:24px 0;backdrop-filter:blur(8px)}
-.card h2{font-weight:normal;color:#b84e79;font-size:30px;margin:0 0 15px}
-.card p{font-size:17px;line-height:1.9;margin:12px 0}
+body{margin:0;min-height:100vh;font-family:Georgia,'Times New Roman',serif;color:var(--ink);background:radial-gradient(circle at 15% 15%,#fff 0 2px,transparent 3px),linear-gradient(135deg,#fff4f7,#fffaf1 48%,#f8f0ff);overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.3;background-image:radial-gradient(#eaa6bf 1px,transparent 1px);background-size:24px 24px}
+.float{position:fixed;bottom:-40px;font-size:22px;opacity:.55;animation:rise linear infinite;pointer-events:none;z-index:0}
+@keyframes rise{to{transform:translateY(-115vh) rotate(35deg);opacity:0}}
+main{position:relative;z-index:1;width:min(760px,92%);margin:34px auto 60px}
+.hero,.letter,.promise,.end{background:rgba(255,255,255,.78);border:1px solid #f7d9e4;border-radius:28px;box-shadow:0 14px 45px #d98ba51c;backdrop-filter:blur(8px)}
+.hero{text-align:center;padding:42px 24px 36px;position:relative;overflow:hidden}
+.eyebrow{font:12px Arial,sans-serif;letter-spacing:3px;text-transform:uppercase;color:#c87998}
+h1{font-size:clamp(36px,8vw,62px);line-height:1.04;margin:15px 0 12px;color:#bd6689;font-weight:normal}
+.subtitle{font-size:17px;line-height:1.7;margin:0 auto;max-width:490px}
+.flower{font-size:40px;margin:12px 0 2px;display:block;animation:sway 3s ease-in-out infinite}
+@keyframes sway{50%{transform:rotate(9deg) scale(1.08)}}
+button{border:0;border-radius:999px;padding:14px 24px;background:linear-gradient(120deg,#e991b1,#c77bd0);color:white;font-size:15px;cursor:pointer;box-shadow:0 8px 18px #d98ba544;transition:.2s}
+button:hover{transform:translateY(-2px);filter:saturate(1.1)}
+.open{margin-top:23px}
+.letter{margin-top:20px;padding:clamp(24px,6vw,46px);display:none;animation:appear .8s ease}
+.letter.show{display:block}
+@keyframes appear{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:none}}
+.letter h2,.promise h2,.end h2{font-weight:normal;color:#bd6689;text-align:center;font-size:30px;margin:0 0 22px}
+p{font-size:17px;line-height:1.95;margin:0 0 17px}
+.salute{font-size:22px;color:#c16e91}
 .center{text-align:center}
-.divider{font-size:25px;letter-spacing:10px;text-align:center;color:#d98ca9;margin:28px 0}
-.reasons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:20px}
-.reason{background:#fff5f8;border:1px solid #f9dce6;border-radius:18px;padding:17px 14px;text-align:center;font-size:15px;line-height:1.55}
-.reason b{display:block;font-size:23px;margin-bottom:7px}
-.promise{background:linear-gradient(140deg,#fff0f5,#f6efff)}
-.big{font-size:22px!important;color:#b84e79;text-align:center;font-style:italic}
-.letter{font-size:18px!important}
-.hidden{display:none}
-.reveal{animation:appear .7s ease both}
-@keyframes appear{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
-.bear{font-size:58px;display:inline-block;animation:bob 2.7s ease-in-out infinite}
-.heart-area{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:20px 0}
-.heart{background:#fff0f5;color:#c75d83;border:1px solid #f7cfdd;padding:10px 14px;box-shadow:none}
-#heartMessage{min-height:30px;text-align:center;color:#b84e79;font-style:italic}
-.footer{text-align:center;padding:35px 10px;color:#a77b8e;font-size:14px;line-height:1.8}
-.small{font:12px Arial,sans-serif;color:#b58a9a}
-@media(max-width:480px){.reasons{grid-template-columns:1fr}.card{border-radius:22px}.subtitle{font-size:16px}}
+.divider{text-align:center;color:#df9bb5;letter-spacing:8px;margin:24px 0}
+.promise{margin-top:20px;padding:30px 28px;text-align:center}
+.promise p{max-width:570px;margin:0 auto}
+.end{margin-top:20px;padding:30px 24px;text-align:center}
+.end p{max-width:520px;margin:0 auto 20px}
+.signature{font-size:24px;color:#bd6689;margin-top:18px}
+.secret{display:none;margin-top:18px;padding:18px;border-radius:18px;background:#fff1f6;color:#a85478;line-height:1.8}
+.secret.show{display:block;animation:appear .5s ease}
+footer{text-align:center;font:12px Arial,sans-serif;color:#b8889c;margin:22px 0}
+@media(max-width:480px){main{margin:16px auto 35px}.hero{padding:34px 18px}.subtitle,p{font-size:16px}.letter h2,.promise h2,.end h2{font-size:26px}}
 </style>
 </head>
 <body>
-<div class="wrap">
-<section class="hero">
-  <div class="kicker">a tiny surprise, made with all my love</div>
-  <div class="flower">🌷🦋🌷</div>
-  <h1>For my <span>bebyyyyy</span></h1>
-  <p class="subtitle">I made you a little garden. Every flower in it has a tiny message, and every message comes from my heart. 💗</p>
-  <button onclick="document.getElementById('letter').scrollIntoView({behavior:'smooth'})">Come inside, my love ♡</button>
-  <div class="hint">psst… this little place belongs to you</div>
-</section>
+<div id="floaties"></div>
+<main>
+  <section class="hero">
+    <span class="eyebrow">a little something, made with all my love</span>
+    <span class="flower">🌷</span>
+    <h1>For my babyyy</h1>
+    <p class="subtitle">A tiny corner of the internet, just for you — because the prettiest girl deserves the sweetest little surprise. ♡</p>
+    <button class="open" id="openBtn">Open your little letter 💌</button>
+  </section>
 
-<section class="card reveal" id="letter">
-  <div class="center"><span class="bear">🧸</span></div>
-  <h2 class="center">A letter for my favourite girl</h2>
-  <p class="letter">Hiiii my bebyyyyy, my sweetest girlie. 🥺💗</p>
-  <p class="letter">If I could, I would gather all the prettiest flowers in the world and place them right in your hands. But even that wouldn't be enough to show you how special you are to me. So I made this tiny corner of the internet just for you — a place you can visit whenever you need a reminder that someone is smiling because you exist.</p>
-  <p class="letter">I love your little ways, your smile, your cute expressions, your random talks, and all the tiny things that make you <em>you</em>. You don't have to be perfect, cheerful, or okay every single day. You can be sleepy, silly, quiet, grumpy, or a little dramatic — you are still my precious beby, and you deserve softness and love in every version of yourself.</p>
-  <p class="letter">I hope life gives you a thousand reasons to smile. And whenever it feels a little heavy, I hope you remember that you don't have to carry every feeling alone. I want to listen, understand, learn, and keep choosing kindness with you.</p>
-  <p class="big">You are my favourite little bloom. 🌸</p>
-</section>
+  <section class="letter" id="letter">
+    <h2>To my favourite person ♡</h2>
+    <p class="salute">Helloooo my babyyyy,</p>
+    <p>I wish I could wrap all the love I have for you into the prettiest little box and place it right in your hands. Since I can't do that through a screen, I made you this tiny surprise instead. I hope it makes you smile, even if it's just a little. 🥹</p>
+    <p>Sometimes I catch myself smiling at the smallest things because they remind me of you. Your voice, your laugh, your cute little ways, our random conversations, and all those moments that might seem ordinary to the world but mean so much to me. You have this beautiful way of making my days softer and my heart happier just by being in them.</p>
+    <p>Thank you for being you, my love. Thank you for every moment you share with me, for every laugh, every bit of affection, every honest conversation, and every chance to know you a little more. I am grateful for the person you are, not just for the way you make me feel. You don't have to be perfect or have everything figured out. You can have quiet days, messy days, sleepy days, and days when you don't feel your best. I want you to feel loved through all of them.</p>
+    <p>I hope I never stop finding new reasons to adore you. I want to keep learning your little habits, cheering for your dreams, celebrating your wins, listening when things feel heavy, and making memories that we'll look back on with the biggest smiles. I want to love you in the little everyday ways — with patience, kindness, reassurance, silly jokes, and a thousand reminders that you matter to me.</p>
+    <p>And babyyy, whenever you doubt how special you are, please remember this: you are not hard to love. You are a whole universe of lovely little things, and I feel lucky that I get to know you. I hope this letter reminds you that there's someone out here who is endlessly grateful that you exist. 💗</p>
+    <div class="divider">✿ ✧ ♡ ✧ ✿</div>
+    <p class="center">If I could choose one place to be, it would be wherever I can see that pretty smile of yours.</p>
+    <p class="center">I love youuu, my babyyyy. More than this little page could ever hold. 🌸</p>
+  </section>
 
-<div class="divider">✿ ♡ ✿</div>
-<section class="card">
-  <h2 class="center">A few things I adore about you</h2>
-  <p class="center">Little flowers, little reminders, and one very loved girl.</p>
-  <div class="reasons">
-    <div class="reason"><b>🌷</b>Your smile makes ordinary moments feel beautiful.</div>
-    <div class="reason"><b>🦋</b>Your presence brings a kind of calm I can't explain.</div>
-    <div class="reason"><b>🍓</b>Your cute little ways never fail to make me smile.</div>
-    <div class="reason"><b>🌼</b>You make being yourself more than enough.</div>
-    <div class="reason"><b>☁️</b>Even simple conversations with you feel special.</div>
-    <div class="reason"><b>💗</b>There is nobody else quite like you, my beby.</div>
-  </div>
-</section>
+  <section class="promise">
+    <h2>A little promise to you</h2>
+    <p>I promise to keep choosing care over ego, listening over assuming, and honesty over silence. I can't promise that every day will be perfect, but I can promise to keep trying, to communicate, to grow, and to make sure my love is something you can feel in my actions — not just read in my words.</p>
+  </section>
 
-<section class="card promise">
-  <div class="center"><span class="bear">🐻‍❄️</span></div>
-  <h2 class="center">A little promise</h2>
-  <p class="letter">I can't promise that every day will be perfect, but I can promise to keep trying — to communicate, to listen, to respect your feelings, and to never take your heart for granted. I want to celebrate your happiest days and be gentle with you on the difficult ones. I want to build something beautiful with you, one honest day at a time.</p>
-  <p class="big">No matter how many flowers bloom, you'll always be my favourite. 💐</p>
-</section>
-
-<section class="card center">
-  <h2>Open your tiny heart garden 💌</h2>
-  <p>Tap the little hearts to collect some extra love.</p>
-  <div class="heart-area">
-    <button class="heart" onclick="love(0)">♡</button>
-    <button class="heart" onclick="love(1)">♡</button>
-    <button class="heart" onclick="love(2)">♡</button>
-    <button class="heart" onclick="love(3)">♡</button>
-    <button class="heart" onclick="love(4)">♡</button>
-  </div>
-  <p id="heartMessage">Your first little heart is waiting, beby. 💗</p>
-</section>
-
-<section class="card center">
-  <div class="flower">💐</div>
-  <h2>One last thing, my bebyyyyy…</h2>
-  <p>Whenever you see a pretty flower, I hope you think of this little garden and remember that you are loved, appreciated, and worth all the beautiful things this world has to offer.</p>
-  <button onclick="document.getElementById('final').classList.remove('hidden');document.getElementById('final').scrollIntoView({behavior:'smooth'})">A final little surprise ✨</button>
-  <div id="final" class="hidden reveal">
-    <p class="big">I LOVE YOUUU, MY BEBYYYYY! 💗</p>
-    <p>Sending you the biggest virtual hug, a forehead kiss, and an entire garden full of flowers. 🧸🌷🦋</p>
-    <div style="font-size:36px">🤗💞🌸</div>
-  </div>
-</section>
-<footer class="footer">
-  Made with a whole lot of love, just for you.<br>
-  <span class="small">Your little garden will always be here. ♡</span>
-</footer>
-</div>
+  <section class="end">
+    <h2>One last tiny surprise…</h2>
+    <p>There's a little reminder waiting just for you, my pretty girl.</p>
+    <button id="secretBtn">Tap for a hug 🧸</button>
+    <div class="secret" id="secret">Sending you the biggest, warmest, squishiest virtual hug everrrrr. Imagine me holding you close, kissing your forehead, and whispering: “You're precious to me, babyyy. Now smile for me, okay?” 🫂💞</div>
+    <div class="signature">Forever your biggest admirer ♡</div>
+  </section>
+  <footer>made with a whole lot of love, just for you 🌷</footer>
+</main>
 <script>
-const petals=['🌸','🌷','💮','♡','🦋'];
-for(let i=0;i<18;i++){
- const p=document.createElement('div');p.className='petal';p.textContent=petals[Math.floor(Math.random()*petals.length)];
- p.style.left=Math.random()*100+'vw';p.style.animationDuration=(9+Math.random()*12)+'s';p.style.animationDelay=(-Math.random()*18)+'s';p.style.fontSize=(13+Math.random()*17)+'px';document.body.appendChild(p);
-}
-const messages=[
- 'One little heart for your beautiful smile. 🌷',
- 'One for all the happiness you bring. 🦋',
- 'One for every tiny thing that makes you YOU. 🍓',
- 'One for the hugs I wish I could give you right now. 🧸',
- 'And one extra, because you deserve endless love. 💗'
-];
-let collected=0;
-function love(n){
- const buttons=document.querySelectorAll('.heart');
- if(buttons[n].dataset.done)return;
- buttons[n].dataset.done='yes';buttons[n].textContent='♥';buttons[n].style.background='#f9d9e5';collected++;
- document.getElementById('heartMessage').textContent=messages[n];
- if(collected===5)document.getElementById('heartMessage').textContent='You collected all five! Here is a million more hugs, my bebyyyyy! 🤗💞';
-}
+const floaties=document.getElementById('floaties');
+const symbols=['♡','🌸','✿','💕','🦋'];
+for(let i=0;i<18;i++){const s=document.createElement('span');s.className='float';s.textContent=symbols[i%symbols.length];s.style.left=(Math.random()*100)+'%';s.style.animationDuration=(9+Math.random()*12)+'s';s.style.animationDelay=(-Math.random()*18)+'s';s.style.fontSize=(15+Math.random()*15)+'px';floaties.appendChild(s)}
+document.getElementById('openBtn').addEventListener('click',()=>{document.getElementById('letter').classList.add('show');document.getElementById('letter').scrollIntoView({behavior:'smooth',block:'start'});document.getElementById('openBtn').textContent='Your letter is open, babyyy ♡'});
+document.getElementById('secretBtn').addEventListener('click',()=>{document.getElementById('secret').classList.toggle('show');document.getElementById('secretBtn').textContent=document.getElementById('secret').classList.contains('show')?'One more hug? 💗':'Tap for a hug 🧸'});
 </script>
 </body>
 </html>
